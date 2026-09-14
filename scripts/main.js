@@ -1,7 +1,28 @@
 // Main JavaScript for Tharai EdTech Website
 
 document.addEventListener('DOMContentLoaded', function() {
-    
+
+    // Scroll-to-top button (site-wide)
+    const scrollTopBtn = document.createElement('button');
+    scrollTopBtn.className = 'scroll-to-top-btn';
+    scrollTopBtn.innerHTML = '↑';
+    scrollTopBtn.title = 'Back to top';
+    scrollTopBtn.setAttribute('aria-label', 'Scroll to top');
+    document.body.appendChild(scrollTopBtn);
+
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 500) {
+            scrollTopBtn.classList.add('visible');
+        } else {
+            scrollTopBtn.classList.remove('visible');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+
     // Mobile Menu Toggle
     const mobileMenuToggle = document.getElementById('mobileMenuToggle');
     const navMenu = document.querySelector('.nav-menu');

@@ -162,61 +162,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     
-    // Scroll to top button (optional enhancement)
-    const scrollToTopBtn = document.createElement('button');
-    scrollToTopBtn.className = 'scroll-to-top';
-    scrollToTopBtn.innerHTML = '↑';
-    scrollToTopBtn.title = 'Scroll to Top';
-    document.body.appendChild(scrollToTopBtn);
-    
-    window.addEventListener('scroll', () => {
-        if (window.pageYOffset > 500) {
-            scrollToTopBtn.classList.add('visible');
-        } else {
-            scrollToTopBtn.classList.remove('visible');
-        }
-    });
-    
-    scrollToTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    
-    // Add scroll-to-top button styles
-    const style = document.createElement('style');
-    style.textContent = `
-        .scroll-to-top {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: var(--gradient-1);
-            color: white;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.3s ease;
-            z-index: 998;
-            pointer-events: none;
-        }
-        
-        .scroll-to-top.visible {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
-        
-        .scroll-to-top:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
-        }
-    `;
-    document.head.appendChild(style);
-    
+    // Scroll-to-top button is provided site-wide by main.js/.scroll-to-top-btn
+
     // Category Quick Links Active State on Scroll
     const categoryLinks = document.querySelectorAll('.category-link');
     const sections = document.querySelectorAll('.course-category');
