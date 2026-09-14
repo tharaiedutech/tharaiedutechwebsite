@@ -380,6 +380,7 @@ const courseTemplates = {
     'spark-pyspark': { title: 'Apache Spark & PySpark', track: 'Data Engineering', level: 'Advanced', duration: '10 Weeks', price: '₹40,000' },
     'pentaho-etl': { title: 'Pentaho & ETL Tools', track: 'Data Engineering', level: 'Intermediate', duration: '8 Weeks', price: '₹30,000' },
     'snowflake-dbt': { title: 'Snowflake & dbt', track: 'Data Engineering', level: 'Intermediate', duration: '8 Weeks', price: '₹35,000' },
+    'databricks': { title: 'Databricks Platform', track: 'Data Engineering', level: 'Advanced', duration: '10 Weeks', price: '₹38,000' },
     'airflow': { title: 'Apache Airflow & Data Orchestration', track: 'Data Engineering', level: 'Advanced', duration: '8 Weeks', price: '₹35,000' },
     'data-warehousing': { title: 'Data Warehousing & Modeling', track: 'Data Engineering', level: 'Intermediate', duration: '10 Weeks', price: '₹32,000' },
     'data-quality': { title: 'Data Quality & Governance', track: 'Data Engineering', level: 'Intermediate', duration: '6 Weeks', price: '₹28,000' },

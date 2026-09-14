@@ -2423,6 +2423,89 @@
     ],
     "salaryRange": "₹8-25 LPA"
   },
+  "databricks": {
+    "title": "Databricks Platform",
+    "track": "Data Engineering",
+    "rating": "4.7/5",
+    "students": "1,200",
+    "level": "Advanced",
+    "duration": "10 Weeks",
+    "mode": "Hybrid",
+    "price": "₹38,000",
+    "nextBatch": "Feb 1, 2026",
+    "seatsLeft": "12/25",
+    "heroImage": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop&q=80",
+    "description": "Master Databricks Platform with our comprehensive 10 Weeks course. Learn industry best practices, work on real-world projects, and get job-ready with our hands-on training approach.",
+    "learningOutcomes": [
+      "Understand core concepts of Databricks Platform",
+      "Work on real-world projects and case studies",
+      "Master industry-standard tools and technologies",
+      "Build a professional portfolio",
+      "Prepare for industry certifications",
+      "Get job placement assistance"
+    ],
+    "prerequisites": [
+      "Basic computer knowledge",
+      "Some programming experience recommended",
+      "Enthusiasm to learn new technologies"
+    ],
+    "modules": [
+      {
+        "title": "Module 1: Fundamentals",
+        "topics": [
+          "Introduction",
+          "Core Concepts",
+          "Tools Setup",
+          "Basic Operations",
+          "Best Practices"
+        ]
+      },
+      {
+        "title": "Module 2: Intermediate Concepts",
+        "topics": [
+          "Advanced Topics",
+          "Practical Applications",
+          "Industry Use Cases",
+          "Hands-on Practice",
+          "Project Work"
+        ]
+      },
+      {
+        "title": "Module 3: Advanced Topics",
+        "topics": [
+          "Expert Techniques",
+          "Optimization",
+          "Scaling",
+          "Production Deployment",
+          "Troubleshooting"
+        ]
+      },
+      {
+        "title": "Module 4: CAPSTONE PROJECT",
+        "topics": [
+          "Project Planning",
+          "Implementation",
+          "Testing & Deployment",
+          "Presentation",
+          "Portfolio Building"
+        ]
+      }
+    ],
+    "instructor": {
+      "name": "Expert Instructor",
+      "title": "Senior Professional",
+      "experience": "10+ years experience",
+      "background": "Industry Expert",
+      "bio": "Experienced professional with deep expertise in Databricks Platform and related technologies."
+    },
+    "careerRoles": [
+      "Databricks Platform Specialist",
+      "Software Engineer",
+      "Technical Consultant",
+      "Solution Architect"
+    ],
+    "salaryRange": "₹8-25 LPA"
+  },
   "airflow": {
     "title": "Apache Airflow & Data Orchestration",
     "track": "Data Engineering",
