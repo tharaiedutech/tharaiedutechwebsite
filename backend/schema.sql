@@ -228,3 +228,18 @@ COMMENT ON TABLE staff IS 'Staff/admin accounts (replaces Supabase auth.users + 
 COMMENT ON TABLE students IS 'Student accounts, created by staff after enrollment (replaces Supabase auth.users + students table)';
 COMMENT ON TABLE enrollments IS 'Public course enrollment requests, same flat shape as the original Supabase table';
 COMMENT ON TABLE password_reset_tokens IS 'Single-use, expiring tokens for the forgot-password flow';
+
+-- ==================
+-- SITE VISITS (anonymous visitor counter, no IP/personal data)
+-- ==================
+CREATE TABLE IF NOT EXISTS site_visits (
+    id BIGSERIAL PRIMARY KEY,
+    visitor_id UUID NOT NULL,                 -- random id generated in the visitor's browser
+    path VARCHAR(200) NOT NULL,
+    visited_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_site_visits_visited_at ON site_visits(visited_at DESC);
+CREATE INDEX IF NOT EXISTS idx_site_visits_visitor ON site_visits(visitor_id);
+
+COMMENT ON TABLE site_visits IS 'One row per public page view; unique visitors = distinct visitor_id';

@@ -12,6 +12,19 @@ import psycopg2
 
 SCHEMA_PATH = os.path.join(os.path.dirname(__file__), "schema.sql")
 
+# Idempotent additions for databases created before these tables existed.
+# Runs on every start, even when the main schema is skipped.
+MIGRATIONS_SQL = """
+CREATE TABLE IF NOT EXISTS site_visits (
+    id BIGSERIAL PRIMARY KEY,
+    visitor_id UUID NOT NULL,
+    path VARCHAR(200) NOT NULL,
+    visited_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_site_visits_visited_at ON site_visits(visited_at DESC);
+CREATE INDEX IF NOT EXISTS idx_site_visits_visitor ON site_visits(visitor_id);
+"""
+
 
 def main():
     conn = psycopg2.connect(
@@ -26,10 +39,12 @@ def main():
             cur.execute("SELECT to_regclass('public.staff')")
             if cur.fetchone()[0] is not None:
                 print("Schema already applied, skipping.")
-                return
-            with open(SCHEMA_PATH) as f:
-                cur.execute(f.read())
-            print("Schema applied.")
+            else:
+                with open(SCHEMA_PATH) as f:
+                    cur.execute(f.read())
+                print("Schema applied.")
+            cur.execute(MIGRATIONS_SQL)
+            print("Migrations applied.")
     finally:
         conn.close()
 

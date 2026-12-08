@@ -14,6 +14,7 @@ from routes_chat import chat_bp
 from routes_enrollments import enrollments_bp
 from routes_jobs import jobs_bp
 from routes_students import students_bp
+from routes_visits import visits_bp
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
@@ -34,6 +35,7 @@ app.register_blueprint(applications_bp)
 app.register_blueprint(enrollments_bp)
 app.register_blueprint(students_bp)
 app.register_blueprint(chat_bp)
+app.register_blueprint(visits_bp)
 
 
 @app.route("/api/health")

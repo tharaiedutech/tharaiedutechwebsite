@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', async function() {
     const isStaffUser = await checkAdminAccess();
     if (isStaffUser) {
         loadEnrollments();
+        loadVisitorStats();
         setupEventListeners();
     }
 });
@@ -273,3 +274,83 @@ window.addEventListener('click', function(event) {
         closeEnrollmentDetail();
     }
 });
+
+// ===== Website visitors =====
+function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = (value ?? 0).toLocaleString('en-IN');
+}
+
+async function loadVisitorStats() {
+    try {
+        const response = await fetch(`${API_BASE}/admin/visits/stats`, { credentials: 'include' });
+        if (!response.ok) throw new Error('Failed to load visitor stats');
+        const stats = await response.json();
+
+        // Summary cards on the main (enrollments) view
+        setText('visitorsToday', stats.today_visitors);
+        setText('visitorsWeek', stats.week_visitors);
+        setText('visitorsMonth', stats.month_visitors);
+        setText('visitorsTotal', stats.total_visitors);
+
+        // Analytics section
+        setText('anTodayVisitors', stats.today_visitors);
+        setText('anTodayViews', stats.today_page_views);
+        setText('anTotalVisitors', stats.total_visitors);
+        setText('anTotalViews', stats.total_page_views);
+
+        renderVisitorChart(stats.daily || []);
+        renderTopPages(stats.top_pages || []);
+    } catch (error) {
+        console.error('Error loading visitor stats:', error);
+    }
+}
+
+function renderVisitorChart(daily) {
+    const chart = document.getElementById('visitorChart');
+    if (!chart) return;
+    const max = Math.max(1, ...daily.map(d => d.visitors));
+    chart.innerHTML = '';
+    daily.forEach(d => {
+        const label = new Date(d.day + 'T00:00:00').toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+        const col = document.createElement('div');
+        col.className = 'bar-col';
+        col.title = `${label}: ${d.visitors} visitors, ${d.page_views} page views`;
+
+        const value = document.createElement('div');
+        value.className = 'bar-value';
+        value.textContent = d.visitors;
+
+        const bar = document.createElement('div');
+        bar.className = 'bar';
+        bar.style.height = `${(d.visitors / max) * 75}%`;
+
+        const lbl = document.createElement('div');
+        lbl.className = 'bar-label';
+        lbl.textContent = label;
+
+        col.append(value, bar, lbl);
+        chart.appendChild(col);
+    });
+}
+
+function renderTopPages(pages) {
+    const body = document.getElementById('topPagesBody');
+    if (!body) return;
+    body.innerHTML = '';
+    if (pages.length === 0) {
+        body.innerHTML = '<tr><td colspan="3">No visits recorded yet</td></tr>';
+        return;
+    }
+    pages.forEach(p => {
+        const row = document.createElement('tr');
+        const pageCell = document.createElement('td');
+        pageCell.textContent = p.path === '/' ? '/ (Home)' : p.path;
+        const visitorsCell = document.createElement('td');
+        visitorsCell.textContent = p.visitors;
+        const viewsCell = document.createElement('td');
+        viewsCell.textContent = p.page_views;
+        row.append(pageCell, visitorsCell, viewsCell);
+        body.appendChild(row);
+    });
+}
